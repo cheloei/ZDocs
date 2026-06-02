@@ -1,4 +1,4 @@
-import type { ZDocsConfigType, ZDocsProjectsConfig, ZDocsProjectSectionsConfig } from "~~/types/config";
+import type { ZDocsConfigType, ZDocsProjectsConfig, ZDocsProjectSectionsConfig } from "../types/config";
 import { ZDocsLocales } from "./locale";
 import { ZDocsProjects } from "./projects";
 

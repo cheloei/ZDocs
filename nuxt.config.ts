@@ -3,7 +3,6 @@ export default defineNuxtConfig({
   compatibilityDate: "2026-06-02",
   devtools: { enabled: false },
   css: ["bootstrap/dist/css/bootstrap.rtl.min.css"],
-  modules: ["@pinia/nuxt"],
 
   app: {
     head: {

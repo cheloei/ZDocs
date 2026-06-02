@@ -1,5 +1,5 @@
 // config/locale.ts
-import type { ZDocsLocalesConfig } from "~~/types/config";
+import type { ZDocsLocalesConfig } from "../types/config";
 
 export const ZDocsLocales: ZDocsLocalesConfig = {
   common: {

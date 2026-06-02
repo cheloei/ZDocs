@@ -1,4 +1,4 @@
-import type { ZDocsProjectsConfig } from "~~/types/config";
+import type { ZDocsProjectsConfig } from "../types/config";
 
 export const ZDocsProjects: ZDocsProjectsConfig[] = [
   {
