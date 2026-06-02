@@ -11,7 +11,7 @@
 > Perfect for open‑source projects, internal knowledge bases, or product guides.  
 > **This project was entirely written with the assistance of [DeepSeek](https://deepseek.com/) – the AI assistant that helped bring ZDocs to life.**
 
-**Live demo:** [https://docs.zenit-tm.ir/zdocs](https://docs.zenit-tm.ir/zdocs)
+**Live demo:** [https://docs.zenit-tm.ir/docs/zdocs](https://docs.zenit-tm.ir/docs/zdocs)
 
 ## ✨ Features
 
