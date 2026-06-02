@@ -11,8 +11,10 @@
   },
   "dependencies": {
     "@toast-ui/editor": "^3.2.2",
+    "@types/fs-extra": "^11.0.4",
     "axios": "^1.13.2",
     "bootstrap": "^5.3.8",
+    "fs-extra": "^11.3.5",
     "github-markdown-css": "^5.9.0",
     "highlight.js": "^11.11.1",
     "isomorphic-dompurify": "^3.15.0",
