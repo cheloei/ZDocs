@@ -1,0 +1,37 @@
+{
+  "name": "zdocs",
+  "type": "module",
+  "private": false,
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@toast-ui/editor": "^3.2.2",
+    "axios": "^1.13.2",
+    "bootstrap": "^5.3.8",
+    "github-markdown-css": "^5.9.0",
+    "highlight.js": "^11.11.1",
+    "isomorphic-dompurify": "^3.15.0",
+    "markdown-it": "^14.2.0",
+    "markdown-it-anchor": "^9.2.0",
+    "markdown-it-attrs": "^5.0.0",
+    "markdown-it-footnote": "^4.0.0",
+    "markdown-it-mark": "^4.0.0",
+    "markdown-it-sub": "^2.0.0",
+    "markdown-it-sup": "^2.0.0",
+    "markdown-it-task-lists": "^2.1.1",
+    "nuxt": "^4.2.2",
+    "sass": "^1.97.3",
+    "vue": "^3.5.26",
+    "vue-router": "^4.6.4"
+  },
+  "devDependencies": {
+    "@types/highlight.js": "^9.12.4",
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^25.0.3"
+  }
+}
