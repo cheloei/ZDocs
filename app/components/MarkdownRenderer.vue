@@ -157,8 +157,6 @@ watch(sanitizedHtml, () => updateTOC());
   width: 100%;
 }
 .markdown-body {
-  direction: rtl;
-  text-align: right;
   max-width: 900px;
   margin: 0 auto;
   padding: 2rem;
@@ -175,8 +173,6 @@ watch(sanitizedHtml, () => updateTOC());
 .markdown-body :deep(h4),
 .markdown-body :deep(h5),
 .markdown-body :deep(h6) {
-  direction: rtl;
-  text-align: right;
   border-bottom: none;
   font-weight: 700;
   margin-top: 2rem;
