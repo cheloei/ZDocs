@@ -1,0 +1,27 @@
+/*
+  Code blocks should always render LTR even when the page layout is RTL.
+  This affects only fenced/indented code blocks, not inline code.
+*/
+
+[dir="rtl"] .markdown-body pre,
+[dir="rtl"] .markdown-body pre code,
+[dir="rtl"] .markdown-body .hljs {
+  direction: ltr;
+  text-align: left;
+  unicode-bidi: embed;
+}
+
+/* Optional: prevent the whole code block from shrinking in a narrow layout */
+[dir="rtl"] .markdown-body pre {
+  overflow-x: auto;
+}
+
+/* Optional: keep inline code as-is (RTL) — if you want inline code LTR too,
+   uncomment the next rule: */
+
+/*
+[dir="rtl"] .markdown-body :not(pre) > code {
+  direction: ltr;
+  unicode-bidi: embed;
+}
+*/

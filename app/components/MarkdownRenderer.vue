@@ -1,15 +1,3 @@
-<!--
-  Component: MarkdownRenderer
-  Purpose: Renders markdown content with syntax highlighting, HTML sanitization,
-           and generates a nested table of contents (TOC) from headings.
-  Flow:
-    1. Receives markdown string via `content` prop.
-    2. Uses markdown-it with plugins (anchor, footnote, task lists, etc.) to convert to HTML.
-    3. Sanitizes HTML with DOMPurify (keeps safe attributes including 'id' for headings).
-    4. Extracts headings from rendered DOM, assigns unique IDs, builds nested TOC structure.
-    5. Emits 'toc-updated' event with the TOC tree.
-  Dependencies: markdown-it, highlight.js, DOMPurify, various markdown-it plugins.
--->
 <template>
   <div class="markdown-wrapper">
     <div ref="markdownContainer" class="markdown-body" v-html="sanitizedHtml" />
@@ -17,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, nextTick, ref, watch } from "vue";
+import { computed, nextTick, onMounted, ref, watch } from "vue";
 import MarkdownIt from "markdown-it";
 import hljs from "highlight.js";
 import DOMPurify from "isomorphic-dompurify";
@@ -28,7 +16,6 @@ import mark from "markdown-it-mark";
 import sub from "markdown-it-sub";
 import sup from "markdown-it-sup";
 import attrs from "markdown-it-attrs";
-
 import "highlight.js/styles/stackoverflow-light.css";
 
 interface TocItem {
@@ -56,7 +43,6 @@ const emit = defineEmits<{
 
 const markdownContainer = ref<HTMLElement | null>(null);
 
-// Initialize markdown-it with syntax highlighting and plugins
 const md = new MarkdownIt({
   html: true,
   linkify: true,
@@ -67,14 +53,13 @@ const md = new MarkdownIt({
       try {
         return `<pre class="hljs"><code>${hljs.highlight(code, { language: lang }).value}</code></pre>`;
       } catch {
-        // fallback to plain escape if highlighting fails
+        // Fallback to plain escape
       }
     }
     return `<pre class="hljs"><code>${md.utils.escapeHtml(code)}</code></pre>`;
   },
 });
 
-// Register plugins
 md.use(anchor, { permalink: false });
 md.use(footnote);
 md.use(taskLists, { enabled: true });
@@ -83,7 +68,6 @@ md.use(sub);
 md.use(sup);
 md.use(attrs);
 
-// Generates a unique ID from heading text, avoiding duplicates
 function generateId(text: string, existingIds: Set<string>): string {
   let base = text
     .toLowerCase()
@@ -100,7 +84,6 @@ function generateId(text: string, existingIds: Set<string>): string {
   return id;
 }
 
-// Builds a nested TOC tree from the rendered headings
 function buildNestedTOC(): TocItem[] {
   if (!markdownContainer.value) return [];
   const headings = markdownContainer.value.querySelectorAll<HTMLHeadingElement>(
@@ -122,18 +105,16 @@ function buildNestedTOC(): TocItem[] {
       existingIds.add(id);
     }
     const item: TocItem = { level, text, id, children: [] };
-    // Pop stack until we find a parent with lower level
     while (stack.length && stack[stack.length - 1].level >= level) stack.pop();
     stack[stack.length - 1].children.push(item);
     stack.push(item);
   });
+
   return toc;
 }
 
-// Render markdown to HTML
 const renderedHtml = computed(() => md.render(props.content || ""));
 
-// Sanitize HTML (keep necessary attributes, especially 'id' for headings)
 const sanitizedHtml = computed(() => {
   if (!props.sanitize) return renderedHtml.value;
   return DOMPurify.sanitize(renderedHtml.value, {
@@ -141,15 +122,19 @@ const sanitizedHtml = computed(() => {
   });
 });
 
-// Emit TOC after DOM updates
 async function updateTOC() {
+  if (!import.meta.client) return;
   await nextTick();
   emit("toc-updated", buildNestedTOC());
 }
 
-// Watch for content changes and re‑generate TOC
-watch(() => props.content, () => updateTOC(), { immediate: true });
-watch(sanitizedHtml, () => updateTOC());
+onMounted(() => {
+  updateTOC();
+});
+
+watch(sanitizedHtml, () => {
+  updateTOC();
+});
 </script>
 
 <style scoped>
@@ -238,7 +223,7 @@ watch(sanitizedHtml, () => updateTOC());
   border-radius: 12px;
   margin: 1.5rem auto;
   display: block;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 .markdown-body :deep(hr) { margin: 2rem 0; border: none; border-top: 2px solid #e5e7eb; }
 .markdown-body :deep(.footnotes) {

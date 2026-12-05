@@ -26,3 +26,5 @@ logs
 # Other
 package-lock.json
 *.zip
+zcm_output.txt
+public/_zdocs

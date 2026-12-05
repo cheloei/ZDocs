@@ -1,36 +1,35 @@
-<!--
-  Component: DocsSidebar
-  Purpose: Renders a recursive tree sidebar for documentation navigation.
-  Supports expandable/collapsible directory sections and highlights active file.
-  Props:
-    - items: Array of navigation nodes (files or directories)
-    - currentPath: Path of the currently active file (with .md extension)
-    - showTitle: Whether to display the section title
-    - title: Title text for the sidebar section
-    - expandedPaths: Set of directory paths that are currently expanded
-  Events:
-    - navigate: Emitted when a file is clicked, passes the file path
-    - toggle: Emitted when a directory is expanded/collapsed, passes path and new state
-  Flow:
-    1. For each item: if it has children (subs), render as a collapsible directory with toggle button.
-    2. If no children, render as a clickable file link.
-    3. Recursively render children inside a sub-menu when expanded.
-    4. Active file is highlighted by comparing item path (without .md) with currentPath (without .md).
--->
 <template>
   <div class="sidebar-section">
-    <h4 v-if="showTitle && title">{{ title }}</h4>
+    <h4 v-if="showTitle && title" class="sidebar-heading">{{ title }}</h4>
     <nav>
       <ul>
         <li v-for="item in items" :key="item.path" class="nav-item">
-          <!-- Directory node with children -->
-          <div v-if="item.subs && item.subs.length" class="section-header">
-            <button class="toggle-btn" @click="toggleSection(item.path)">
-              <span class="chevron">{{ isExpanded(item.path) ? "▼" : "▶" }}</span>
-            </button>
+          <div
+            v-if="item.subs && item.subs.length"
+            class="section-header"
+            :class="{ 'is-open': isExpanded(item.path) }"
+            role="button"
+            tabindex="0"
+            @click="toggleSection(item.path)"
+            @keydown.enter.prevent="toggleSection(item.path)"
+          >
+            <svg
+              class="zdocs-chevron"
+              :class="{ expanded: isExpanded(item.path) }"
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <polyline points="9 18 15 12 9 6" />
+            </svg>
             <span class="section-title">{{ item.title }}</span>
           </div>
-          <!-- File (leaf) node -->
+
           <template v-else>
             <a
               href="#"
@@ -40,8 +39,11 @@
               {{ item.title }}
             </a>
           </template>
-          <!-- Recursive rendering of children when expanded -->
-          <div v-if="item.subs && item.subs.length && isExpanded(item.path)" class="sub-menu">
+
+          <div
+            v-if="item.subs && item.subs.length && isExpanded(item.path)"
+            class="sub-menu"
+          >
             <DocsSidebar
               :items="item.subs"
               :current-path="currentPath"
@@ -73,35 +75,28 @@ const emit = defineEmits<{
   (e: "toggle", path: string, expanded: boolean): void;
 }>();
 
-// Check if the given item path matches the currently active file (ignoring .md extension)
 function isActive(itemPath: string): boolean {
   const cleanCurrent = props.currentPath.replace(/\.md$/, "");
   const cleanItem = itemPath.replace(/\.md$/, "");
   return cleanItem === cleanCurrent;
 }
 
-// Check if a directory section is expanded (open)
 function isExpanded(path: string): boolean {
   return props.expandedPaths?.has(path) ?? false;
 }
 
-// Toggle expand/collapse of a directory section
 function toggleSection(path: string) {
-  const newState = !isExpanded(path);
-  emit("toggle", path, newState);
+  emit("toggle", path, !isExpanded(path));
 }
 
-// Emit navigation event for a file node
 function handleClick(path: string) {
   emit("navigate", path);
 }
 
-// Forward navigation event from child components
 function handleNavigate(path: string) {
   emit("navigate", path);
 }
 
-// Forward toggle event from child components
 function handleToggle(path: string, expanded: boolean) {
   emit("toggle", path, expanded);
 }
@@ -109,63 +104,124 @@ function handleToggle(path: string, expanded: boolean) {
 
 <style scoped>
 .sidebar-section {
-  margin-bottom: 1rem;
+  width: 100%;
 }
-.sidebar-section h4 {
-  font-size: 0.85rem;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  color: #64748b;
+
+.sidebar-heading {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #0f172a;
   margin-bottom: 0.75rem;
-  border-inline-start: 2px solid #cbd5e1;
-  padding-inline-start: 0.5rem;
+  padding: 0 0.5rem 0.5rem;
+  border-bottom: 1px solid #e2e8f0;
 }
+
 nav ul {
   list-style: none;
-  padding-inline-start: 0;
+  padding: 0;
+  margin: 0;
 }
+
 .nav-item {
-  margin-bottom: 0.25rem;
+  margin-bottom: 2px;
 }
+
 .section-header {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 0;
+  gap: 0.45rem;
+  width: 100%;
+  min-height: 38px;
+  padding: 0.45rem 0.55rem;
+  border-radius: 0.5rem;
   cursor: pointer;
   user-select: none;
-}
-.toggle-btn {
-  background: none;
-  border: none;
-  font-size: 0.8rem;
-  cursor: pointer;
-  padding: 0;
-  color: #64748b;
-  width: 20px;
-  text-align: center;
-}
-.section-title {
-  font-weight: 500;
   color: #334155;
+  text-align: start;
+  touch-action: manipulation;
+  transition: background 0.15s ease, color 0.15s ease;
 }
-nav a {
-  display: block;
-  padding: 0.5rem 0.75rem;
-  color: #334155;
-  text-decoration: none;
-  border-radius: 0.5rem;
-  transition: all 0.2s;
-  font-size: 0.95rem;
-  cursor: pointer;
-}
-nav a:hover,
-nav a.active {
-  background: #f1f5f9;
+
+.section-header:hover {
+  background: #eef2f6;
   color: #0f172a;
-  font-weight: 500;
 }
+
+.section-header.is-open {
+  color: #0f172a;
+}
+
+.zdocs-chevron {
+  flex-shrink: 0;
+  color: #94a3b8;
+  transition: transform 0.2s ease, color 0.15s ease;
+}
+
+.zdocs-chevron.expanded {
+  transform: rotate(90deg);
+  color: #475569;
+}
+
+.section-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.87rem;
+  font-weight: 600;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+nav a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 36px;
+  padding: 0.42rem 0.65rem;
+  color: #475569;
+  text-decoration: none;
+  text-align: start;
+  border-radius: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  word-break: break-word;
+  touch-action: manipulation;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+nav a:hover {
+  background: #eef2f6;
+  color: #0f172a;
+}
+
+nav a.active {
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px #dbeafe;
+}
+
 .sub-menu {
-  padding-inline-start: 1rem;
+  margin-top: 2px;
+  padding-inline-start: 0.55rem;
+  margin-inline-start: 0.55rem;
+  border-inline-start: 1px solid #e2e8f0;
+}
+
+@media (max-width: 991.98px) {
+  .section-header,
+  nav a {
+    min-height: 44px;
+    padding: 0.55rem 0.7rem;
+  }
+}
+</style>
+
+<style>
+[dir="rtl"] .zdocs-chevron {
+  transform: rotate(180deg);
+}
+
+[dir="rtl"] .zdocs-chevron.expanded {
+  transform: rotate(90deg);
 }
 </style>

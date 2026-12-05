@@ -10,30 +10,27 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
-    "@toast-ui/editor": "^3.2.2",
-    "@types/fs-extra": "^11.0.4",
-    "axios": "^1.13.2",
-    "bootstrap": "^5.3.8",
-    "fs-extra": "^11.3.5",
-    "github-markdown-css": "^5.9.0",
-    "highlight.js": "^11.11.1",
-    "isomorphic-dompurify": "^3.15.0",
-    "markdown-it": "^14.2.0",
-    "markdown-it-anchor": "^9.2.0",
-    "markdown-it-attrs": "^5.0.0",
+    "@toast-ui/editor": "^3.2.3",
+    "bootstrap": "^5.3.9",
+    "fs-extra": "^11.4.1",
+    "highlight.js": "^11.12.0",
+    "isomorphic-dompurify": "^4.9.0",
+    "markdown-it": "^15.0.3",
+    "markdown-it-anchor": "^10.1.0",
+    "markdown-it-attrs": "^5.0.1",
     "markdown-it-footnote": "^4.0.0",
     "markdown-it-mark": "^4.0.0",
     "markdown-it-sub": "^2.0.0",
     "markdown-it-sup": "^2.0.0",
     "markdown-it-task-lists": "^2.1.1",
-    "nuxt": "^4.2.2",
-    "sass": "^1.97.3",
-    "vue": "^3.5.26",
-    "vue-router": "^4.6.4"
+    "nuxt": "^4.7.1",
+    "vue": "^3.5.47",
+    "vue-router": "^5.6.1"
   },
   "devDependencies": {
-    "@types/highlight.js": "^9.12.4",
-    "@types/markdown-it": "^14.1.2",
-    "@types/node": "^25.0.3"
+    "@types/fs-extra": "^11.0.4",
+    "@types/highlight.js": "^10.1.0",
+    "@types/markdown-it": "^14.2.0",
+    "@types/node": "^26.6.11"
   }
 }
