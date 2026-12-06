@@ -1,68 +1,51 @@
 <script setup lang="ts">
-const defaultMd = `# New Document
-Welcome 👋
-`;
-const content = ref(defaultMd);
+import { ZDocsConfig } from "~~/config";
 
+const editorLocale = ZDocsConfig.locale.editor;
+const content = ref(editorLocale.defaultContent);
 const editorKey = ref(0);
 
 function downloadMarkdown() {
-  const fileName = prompt("enter file name:", "document");
-
+  const fileName = prompt(
+    editorLocale.fileNamePrompt,
+    editorLocale.defaultFileName
+  );
   if (!fileName) return;
-
   const blob = new Blob([content.value], {
     type: "text/markdown;charset=utf-8",
   });
-
   const url = URL.createObjectURL(blob);
-
   const a = document.createElement("a");
-
   a.href = url;
-
   a.download = fileName.endsWith(".md") ? fileName : `${fileName}.md`;
-
   document.body.appendChild(a);
-
   a.click();
-
   document.body.removeChild(a);
-
   URL.revokeObjectURL(url);
 }
 
 async function openMarkdown(event: Event) {
   const input = event.target as HTMLInputElement;
-
   const file = input.files?.[0];
-
   if (!file) return;
-
   const text = await file.text();
-
   content.value = text;
   editorKey.value++;
-
   input.value = "";
 }
 
 async function copyMarkdown() {
   try {
     await navigator.clipboard.writeText(content.value);
-
-    alert("Markdown copied.");
+    alert(editorLocale.copied);
   } catch {
-    alert("Copy failed.");
+    alert(editorLocale.copyFailed);
   }
 }
 
 function newDocument() {
-  if (!confirm("clear editor content ?")) {
-    return;
-  }
-
-  content.value = defaultMd;
+  if (!confirm(editorLocale.confirmClear)) return;
+  content.value = editorLocale.defaultContent;
   editorKey.value++;
 }
 </script>
@@ -70,11 +53,11 @@ function newDocument() {
 <template>
   <div class="editor-layout">
     <header class="editor-toolbar">
-      <button class="btn btn-success" @click="newDocument">📄 New</button>
-
+      <button class="btn btn-success" @click="newDocument">
+        📄 {{ editorLocale.newDoc }}
+      </button>
       <label class="btn btn-outline-secondary">
-        📂 Open
-
+        📂 {{ editorLocale.open }}
         <input
           hidden
           type="file"
@@ -82,18 +65,16 @@ function newDocument() {
           @change="openMarkdown"
         />
       </label>
-
-      <button class="btn btn-primary" @click="downloadMarkdown">💾 Save</button>
-
-      <button class="btn btn-outline-secondary" @click="copyMarkdown">
-        📋 Copy MD
+      <button class="btn btn-primary" @click="downloadMarkdown">
+        💾 {{ editorLocale.save }}
       </button>
-
-      <div class="ms-auto small text-muted">
-        {{ content.length.toLocaleString() }} chars
+      <button class="btn btn-outline-secondary" @click="copyMarkdown">
+        📋 {{ editorLocale.copyMd }}
+      </button>
+      <div class="char-counter small text-muted">
+        {{ content.length.toLocaleString() }} {{ editorLocale.chars }}
       </div>
     </header>
-
     <main class="editor-content">
       <MarkdownEditor
         :key="editorKey"
@@ -119,6 +100,10 @@ function newDocument() {
   padding: 12px;
   border-bottom: 1px solid #dee2e6;
   flex-shrink: 0;
+}
+
+.char-counter {
+  margin-inline-start: auto;
 }
 
 .editor-content {

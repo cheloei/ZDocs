@@ -1,9 +1,9 @@
-// config/locale.ts
 import type { ZDocsLocalesConfig } from "../types/config";
 
-export const ZDocsLocales: ZDocsLocalesConfig = {
+export const ZDocsLocalesEn: ZDocsLocalesConfig = {
   common: {
     home: "Home",
+    docs: "Docs",
     reload: "Reload",
     copy: "Copy",
     copied: "✅ Copied",
@@ -13,11 +13,28 @@ export const ZDocsLocales: ZDocsLocalesConfig = {
     menuLoading: "Loading menu...",
     contentNotFound: "Content not found.",
   },
+  home: {
+    badge: "Documentation Hub",
+    title: "ZDocs",
+  },
   navigation: {
     next: "Next",
     previous: "Previous",
     tableOfContents: "Table of Contents",
     menu: "Menu",
+  },
+  editor: {
+    newDoc: "New",
+    open: "Open",
+    save: "Save",
+    copyMd: "Copy MD",
+    chars: "chars",
+    defaultContent: "# New Document\n\nWelcome 👋\n",
+    fileNamePrompt: "Enter file name:",
+    defaultFileName: "document",
+    confirmClear: "Clear editor content?",
+    copied: "Markdown copied.",
+    copyFailed: "Copy failed.",
   },
   error: {
     pageNotFound: "The page you are looking for was not found.",
